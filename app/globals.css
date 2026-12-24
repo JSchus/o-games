@@ -58,3 +58,11 @@ a { color: inherit; }
 .error { color: #ff9a9a; font-weight: 700; }
 .done { display: grid; gap: 12px; text-align: center; justify-items: center; }
 .done .big { font-size: 3rem; }
+
+/* Change a game */
+.create h3 { font-size: 1rem; margin: 4px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; color: inherit; padding: 8px 12px; border-radius: 999px; border: 2px solid #ffffff22; background: #14102a; cursor: pointer; font-weight: 600; }
+.chip:hover { border-color: #ffcf3d88; }
+.chip.on { border-color: #ffcf3d; background: #ffcf3d22; }
+.help { margin: 6px 0 0; padding-left: 1.4rem; }
