@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #15122b; color: #f5f2ff; font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.45; -webkit-tap-highlight-color: transparent; }
+.hidden { display: none !important; }
+.screen { max-width: 46rem; margin: 0 auto; padding: 20px 16px 40px; display: grid; gap: 14px; }
+.back { color: inherit; opacity: 0.75; text-decoration: none; width: fit-content; }
+h1 { margin: 0; font-size: 2rem; font-weight: 900; }
+h2 { margin: 8px 0 0; font-size: 1.2rem; }
+p { margin: 0; }
+.sub, .small { opacity: 0.8; }
+.small { font-size: 0.9rem; }
+.money { font-size: 1.4rem; font-weight: 900; color: #ffd23d; }
+.card { background: #241e4a; border-radius: 16px; padding: 16px; box-shadow: 0 8px 24px #0007; display: grid; gap: 8px; }
+.center { text-align: center; justify-items: center; }
+.big { font-size: 3.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.tile { background: #241e4a; border: 2px solid #ffffff1f; border-radius: 14px; padding: 12px; display: grid; gap: 6px; color: inherit; font: inherit; text-align: left; }
+.tile h3 { margin: 0; font-size: 1.05rem; }
+.tile.locked { opacity: 0.5; }
+.dots { letter-spacing: 3px; color: #ffd23d; }
+.btn { font: inherit; font-weight: 800; border: 0; border-radius: 12px; padding: 10px 16px; background: #ffd23d; color: #2a1d00; cursor: pointer; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: inherit; border: 1px solid #ffffff55; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.stat { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 8px; font-size: 0.9rem; }
+.bar { height: 10px; border-radius: 5px; background: #ffffff1a; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: linear-gradient(90deg, #ff8a3d, #ffd23d); }
+.how summary { cursor: pointer; font-weight: 800; }
+.how p { margin-top: 6px; }
+.top { margin: 0; padding-left: 1.6rem; text-align: left; width: 100%; max-width: 20rem; }
+.top li.you { color: #ffd23d; font-weight: 900; }
+
+/* Race screen fills the window */
+#race { position: fixed; inset: 0; max-width: none; padding: 0; display: block; }
+#canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.hud { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+.pill { background: #000a; border-radius: 999px; padding: 6px 12px; font-weight: 900; font-size: 1rem; }
+.btn-quit { margin-left: auto; pointer-events: auto; border: 0; color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+.nitro { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 42px); left: 10px; width: 120px; height: 10px; border-radius: 5px; background: #000a; overflow: hidden; }
+.nitro > div { height: 100%; width: 0; background: #3dd8ff; }
+.countdown { position: absolute; inset: 0; display: grid; place-items: center; font-size: 6rem; font-weight: 900; text-shadow: 0 6px 20px #000; pointer-events: none; }
+.touch { position: absolute; left: 0; right: 0; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; padding: 0 12px; pointer-events: none; }
+.pad { display: flex; gap: 10px; align-items: flex-end; pointer-events: auto; }
+.pad button { width: 72px; height: 72px; border-radius: 50%; border: 0; font: inherit; font-size: 1.6rem; font-weight: 900; color: #fff; background: #ffffff33; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pad button.on { background: #ffffff77; }
+.pad .gas { background: #2fbf5a99; font-size: 1rem; width: 84px; height: 84px; }
+.pad .brake { background: #e0404099; font-size: 0.85rem; }
+.pad .nitro-btn { background: #3dd8ff88; width: 58px; height: 58px; }
+/* On-screen buttons only on touch screens (game.js adds .touch-on). */
+body:not(.touch-on) .touch { display: none; }
+@media (max-width: 430px) {
+  .pad { gap: 8px; }
+  .pad button { width: 60px; height: 60px; font-size: 1.3rem; }
+  .pad .gas { width: 72px; height: 72px; }
+  .pad .nitro-btn { width: 48px; height: 48px; }
+}

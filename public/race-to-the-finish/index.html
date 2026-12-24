@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>Race To The Finish · O Games</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/o-games/race-to-the-finish/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Garage: money, upgrades and the tracks -->
+      <section id="garage" class="screen">
+        <a class="back" href="/o-games">← All games</a>
+        <h1>🏁 Race To The Finish</h1>
+        <p class="sub">Start with a trash car. Place well, win coins, upgrade, and beat all 24 racers!</p>
+        <div class="money">🪙 <span id="money">0</span> coins</div>
+        <div id="car-card" class="card"></div>
+        <h2>Tracks</h2>
+        <p class="small">Finish in the top 3 to open the next track. Harder tracks have more laps and bigger prizes.</p>
+        <div id="tracks" class="grid"></div>
+        <h2>Upgrades</h2>
+        <div id="upgrades" class="grid"></div>
+        <details class="how">
+          <summary>How to drive</summary>
+          <p>⌨️ Arrow keys or WASD to steer, gas and brake. Space for nitro.</p>
+          <p>📱 Tap the buttons on the screen: ◀ ▶ to steer, GAS to go, BRAKE to slow down, ⚡ for nitro.</p>
+          <p>⚠️ Black oil spills spin you out. Yellow arrows give a speed boost. Grass slows you down!</p>
+        </details>
+      </section>
+
+      <!-- The race -->
+      <section id="race" class="screen hidden">
+        <canvas id="canvas"></canvas>
+        <div class="hud">
+          <div id="hud-pos" class="pill">24th / 24</div>
+          <div id="hud-lap" class="pill">Lap 1 / 2</div>
+          <button id="quit" class="pill btn-quit" type="button">✕ Quit</button>
+        </div>
+        <div id="nitro-bar" class="nitro"><div id="nitro-fill"></div></div>
+        <div id="countdown" class="countdown"></div>
+        <div class="touch" id="touch">
+          <div class="pad left">
+            <button type="button" data-k="left" aria-label="Steer left">◀</button>
+            <button type="button" data-k="right" aria-label="Steer right">▶</button>
+          </div>
+          <div class="pad right">
+            <button type="button" data-k="nitro" class="nitro-btn" aria-label="Nitro">⚡</button>
+            <button type="button" data-k="brake" class="brake" aria-label="Brake">BRAKE</button>
+            <button type="button" data-k="gas" class="gas" aria-label="Gas">GAS</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section id="results" class="screen hidden">
+        <div class="card center">
+          <div id="res-emoji" class="big">🏆</div>
+          <h1 id="res-title">You finished 1st!</h1>
+          <p id="res-prize" class="money"></p>
+          <p id="res-note" class="small"></p>
+          <ol id="res-top" class="top"></ol>
+          <div class="row">
+            <button id="res-again" class="btn" type="button">Race again</button>
+            <button id="res-garage" class="btn ghost" type="button">Back to the garage</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/o-games/race-to-the-finish/game.js"></script>
+  </body>
+</html>
