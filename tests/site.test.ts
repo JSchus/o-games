@@ -18,7 +18,7 @@ describe("the arcade", () => {
   it("has a link or a folder with an index.html for every listed game, using /o-games paths", () => {
     for (const g of GAMES) {
       expect(g.slug).toMatch(/^[a-z0-9-]+$/);
-      expect(["api", "create"]).not.toContain(g.slug);
+      expect(["api", "create", "change"]).not.toContain(g.slug);
       if (g.url) {
         // Hosted somewhere else: a full https address, and no folder here to clash with it.
         expect(g.url).toMatch(/^https:\/\/[^\s]+$/);

@@ -112,6 +112,9 @@ export function CreateGame() {
                 Back to the games
               </a>
             </div>
+            <a className="dim" href="/o-games/change">
+              Or ask for a change to a game that&apos;s already here
+            </a>
           </div>
         ) : question ? (
           <>

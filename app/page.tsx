@@ -47,6 +47,11 @@ export default function GamesPage() {
         <a href="/o-games/create" className="create-link">
           🎨 Create a new game
         </a>
+        {games.length > 0 && (
+          <a href="/o-games/change" className="create-link">
+            🛠️ Change a game
+          </a>
+        )}
       </footer>
     </main>
   );

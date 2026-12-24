@@ -34,6 +34,11 @@ export const dbIdeaLog: IdeaLog = {
 
 /** Without a database: nothing is stored, but the flood limits still work per server instance. */
 export function memoryIdeaLog(): IdeaLog {
+  return memoryLog<NewIdea>();
+}
+
+/** A memory-only log for any kind of request (ideas or changes). */
+export function memoryLog<R extends { deviceId: string }>(): Omit<IdeaLog, "add"> & { add(row: R): Promise<void> } {
   const seen: { device: string; at: number }[] = [];
   return {
     saves: false,
