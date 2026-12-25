@@ -21,6 +21,20 @@ export function gameHref(g: Game): string {
 
 export const GAMES: Game[] = [
   {
+    slug: "race-to-the-finish",
+    title: "Race To The Finish",
+    blurb: "Start with a trash car, race 23 others, win coins and upgrade your way to first place!",
+    emoji: "🏁",
+    added: "2026-12-24",
+  },
+  {
+    slug: "show-me-the-money",
+    title: "Show Me The Money",
+    blurb: "Live a whole life: study, get a job, buy property and don't run out of coins!",
+    emoji: "💰",
+    added: "2026-12-24",
+  },
+  {
     slug: "goat-baseball",
     title: "GOAT Baseball",
     blurb: "Step up to the plate, swing for the fences and become the greatest of all time!",

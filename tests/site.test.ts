@@ -28,8 +28,8 @@ describe("the arcade", () => {
       const file = `${root}public/${g.slug}/index.html`;
       expect(existsSync(file)).toBe(true);
       const html = readFileSync(file, "utf8");
-      // Games are served at /o-games/<slug> (no trailing slash), so asset links must be absolute.
-      for (const src of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)) expect(src[1]).toMatch(new RegExp(`^/o-games/${g.slug}/`));
+      // Games are served at /o-games/<slug> (no trailing slash), so asset links must be absolute (or the arcade itself).
+      for (const src of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)) expect(src[1]).toMatch(new RegExp(`^/o-games(/${g.slug}/.+)?$`));
     }
   });
 

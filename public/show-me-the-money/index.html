@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Show Me The Money · O Games</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/o-games/show-me-the-money/style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <a class="back" href="/o-games">← All games</a>
+      <section id="start" class="card center">
+        <div class="big">💰</div>
+        <h1>Show Me The Money</h1>
+        <p>You're born, and every turn is one year of your life. Study, get a job, buy property and save your coins. If you run out of money, you'll end up on the streets!</p>
+        <p class="small">Win by living as long as you can. Plan ahead: stay healthy, stay happy and keep some coins saved.</p>
+        <div class="row"><button id="new" class="btn" type="button">👶 Start a new life</button><button id="resume" class="btn ghost hidden" type="button">Keep playing</button></div>
+        <div id="best"></div>
+      </section>
+
+      <section id="game" class="hidden">
+        <div class="card stats">
+          <div class="who"><span id="who"></span><span id="age" class="age"></span></div>
+          <div class="nums">
+            <div><span class="label">Coins</span><b id="money"></b></div>
+            <div><span class="label">Home</span><b id="home"></b></div>
+            <div><span class="label">Job</span><b id="job"></b></div>
+          </div>
+          <div class="meter"><span>❤️ Health</span><div class="bar"><i id="health"></i></div></div>
+          <div class="meter"><span>😊 Happy</span><div class="bar"><i id="happy"></i></div></div>
+          <div class="meter"><span>🧠 Smarts</span><div class="bar"><i id="smarts"></i></div></div>
+          <p id="extra" class="small"></p>
+        </div>
+
+        <div class="card">
+          <h2 id="ask">What will you do this year?</h2>
+          <div id="choices" class="choices"></div>
+          <div id="sub" class="hidden"></div>
+        </div>
+
+        <div class="card">
+          <h2>Your life story</h2>
+          <ul id="log" class="log"></ul>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/o-games/show-me-the-money/game.js"></script>
+  </body>
+</html>
