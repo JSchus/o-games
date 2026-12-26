@@ -59,3 +59,8 @@ export const GAMES: Game[] = [
     url: "https://block-meadow-play-20261126.companychicago.chatgpt.site/",
   },
 ];
+
+/** Games built in this project can be changed from "Change a game". Games hosted elsewhere (made on ChatGPT) must be moved here first. */
+export function canChange(g: Game): boolean {
+  return !g.url;
+}

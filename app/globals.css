@@ -66,3 +66,4 @@ a { color: inherit; }
 .chip:hover { border-color: #ffcf3d88; }
 .chip.on { border-color: #ffcf3d; background: #ffcf3d22; }
 .help { margin: 6px 0 0; padding-left: 1.4rem; }
+.notice { margin: 0; text-align: center; font-size: 0.85rem; opacity: 0.7; }
