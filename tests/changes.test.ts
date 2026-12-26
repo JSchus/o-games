@@ -30,7 +30,8 @@ const route = await import("@/app/api/changes/route");
 
 const DEVICE = "0b8f6f0e-2c4b-4c8a-9f5e-1a2b3c4d5e6f";
 const device = (n: number) => `${String(n).padStart(8, "0")}-2c4b-4c8a-9f5e-1a2b3c4d5e6f`;
-const GAME = GAMES[0]!;
+const GAME = GAMES.find((g) => !g.url)!;
+const OLDER = GAMES.find((g) => g.url);
 const change = (extra: Record<string, unknown> = {}) => ({
   game: GAME.slug,
   kind: "add",
@@ -56,6 +57,8 @@ describe("change choices", () => {
     expect(changeSchema.safeParse(change()).success).toBe(true);
     expect(changeSchema.safeParse(change({ picks: [] })).success).toBe(true);
     expect(changeSchema.safeParse(change({ game: "not-a-game" })).success).toBe(false);
+    // Older games hosted on ChatGPT can't be changed until they're moved here.
+    if (OLDER) expect(changeSchema.safeParse(change({ game: OLDER.slug })).success).toBe(false);
     expect(changeSchema.safeParse(change({ kind: "nope" })).success).toBe(false);
     expect(changeSchema.safeParse(change({ picks: ["hints"] })).success).toBe(false); // an "easier" idea, not an "add" one
     expect(changeSchema.safeParse(change({ details: "too short" })).success).toBe(false);

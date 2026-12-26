@@ -1,11 +1,11 @@
 import { z } from "zod";
 import { MAX_DETAILS, MAX_SUGGESTIONS, MIN_DETAILS, changeKind, suggestion } from "@/lib/changes";
-import { GAMES } from "@/lib/games";
+import { GAMES, canChange } from "@/lib/games";
 
 /** What the "Change a game" page sends. `website` is a hidden trap field that only robots fill in. */
 export const changeSchema = z
   .object({
-    game: z.string().refine((slug) => GAMES.some((g) => g.slug === slug), "Pick one of the games"),
+    game: z.string().refine((slug) => GAMES.some((g) => g.slug === slug && canChange(g)), "Pick one of the games that can be changed"),
     kind: z.string().refine((id) => !!changeKind(id), "Pick what to change"),
     picks: z.array(z.string()).max(MAX_SUGGESTIONS).default([]),
     details: z.string().trim().min(MIN_DETAILS, `Tell us a little more (at least ${MIN_DETAILS} letters).`).max(MAX_DETAILS),

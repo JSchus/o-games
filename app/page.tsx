@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { GAMES, gameHref } from "@/lib/games";
+import { GAMES, canChange, gameHref } from "@/lib/games";
 
 export const metadata: Metadata = { title: "O Games", description: "Games made by O." };
 
 /** Public arcade (no sign-in): every game, newest first. */
 export default function GamesPage() {
   const games = [...GAMES].sort((a, b) => b.added.localeCompare(a.added));
+  const older = games.filter((g) => !canChange(g));
   return (
     <main className="arcade">
       <header>
@@ -53,6 +54,12 @@ export default function GamesPage() {
           </a>
         )}
       </footer>
+      {older.length > 0 && games.some(canChange) && (
+        <p className="notice">
+          🔒 Only the new games can be changed with &ldquo;Change a game&rdquo;. The older games ({older.map((g) => g.title).join(", ")}) were made on
+          ChatGPT and need to be moved to O Games before they can be updated.
+        </p>
+      )}
     </main>
   );
 }

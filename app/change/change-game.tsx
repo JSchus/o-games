@@ -6,7 +6,7 @@ import { CHANGE_KINDS, MAX_DETAILS, MIN_DETAILS, WRITING_HELP, changeKind } from
 // Saved on this device only (shared with "Create a new game"; keys start with "o-games:").
 const DEVICE_KEY = "o-games:device";
 
-type GameOption = { slug: string; title: string; emoji: string };
+type GameOption = { slug: string; title: string; emoji: string; locked: boolean };
 type Status = "idle" | "sending" | "sent";
 
 function deviceId(): string {
@@ -80,7 +80,10 @@ export function ChangeGame({ games, start }: { games: GameOption[]; start?: stri
     setStatus("idle");
   }
 
-  if (games.length === 0) {
+  const changeable = games.filter((g) => !g.locked);
+  const locked = games.filter((g) => g.locked);
+
+  if (changeable.length === 0) {
     return (
       <section className="panel">
         <h2>No games to change yet!</h2>
@@ -117,8 +120,9 @@ export function ChangeGame({ games, start }: { games: GameOption[]; start?: stri
         <>
           <p className="dim">Step 1 of 3</p>
           <h2>Which game do you want to change?</h2>
+          {locked.length > 0 && <OlderGamesNotice locked={locked} />}
           <div className="choices">
-            {games.map((g) => (
+            {changeable.map((g) => (
               <button
                 key={g.slug}
                 type="button"
@@ -234,5 +238,15 @@ export function ChangeGame({ games, start }: { games: GameOption[]; start?: stri
         </>
       )}
     </section>
+  );
+}
+
+/** The older games were made on ChatGPT and live there, so they can't be changed until they're moved here. */
+function OlderGamesNotice({ locked }: { locked: GameOption[] }) {
+  return (
+    <p className="tip">
+      🔒 Only the new games can be changed here. The older games ({locked.map((g) => `${g.emoji} ${g.title}`).join(", ")}) were made on ChatGPT and
+      need to be moved to O Games before they can be updated.
+    </p>
   );
 }
